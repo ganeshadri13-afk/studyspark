@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySpark ⚡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#f5f7ff;color:#172033}
+button,input,select,textarea{font:inherit}.app{display:flex;min-height:100vh}.side{width:250px;background:#18213a;color:white;padding:22px;position:fixed;inset:0 auto 0 0;overflow:auto}.logo{font-size:26px;font-weight:900;margin-bottom:25px}.logo span{color:#ffd34e}.nav button{width:100%;padding:12px;margin:5px 0;border:0;border-radius:12px;background:transparent;color:#dfe6ff;text-align:left;cursor:pointer}.nav button:hover,.nav button.active{background:#2a3658;color:white}.main{margin-left:250px;width:calc(100% - 250px);padding:28px;max-width:1400px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px}.pill{border:0;border-radius:999px;padding:9px 14px;background:white;box-shadow:0 3px 15px #17203312;cursor:pointer}.hero{margin-top:24px;background:linear-gradient(135deg,#6c63ff,#4f8cff);color:white;border-radius:25px;padding:30px}.hero h1{margin:0 0 8px;font-size:36px}.hero p{margin:0;opacity:.9}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:20px}.card{background:white;border-radius:20px;padding:20px;box-shadow:0 5px 22px #1720330d}.card h3{margin:5px 0 8px}.card p{color:#697386}.big{font-size:32px}.tool{cursor:pointer;transition:.15s}.tool:hover{transform:translateY(-2px);box-shadow:0 10px 25px #17203318}.page{display:none}.page.show{display:block}.chat{height:390px;overflow:auto;border:1px solid #e5e8f1;border-radius:16px;padding:15px;background:#fafbff}.msg{max-width:80%;padding:11px 14px;border-radius:15px;margin:8px 0;white-space:pre-wrap}.bot{background:#e9eaff}.user{background:#dff5e9;margin-left:auto}.row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1}.input{padding:12px;border:1px solid #dce1ed;border-radius:12px;background:white}.primary{background:#5d58e8;color:white;border:0;padding:12px 17px;border-radius:12px;cursor:pointer;font-weight:700}.danger{background:#ffedf0;color:#c62848}.answer{margin-top:14px;padding:14px;border-radius:14px;background:#f0f3ff}.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calc input{grid-column:1/-1;font-size:24px;text-align:right}.calc button{padding:15px;border:0;border-radius:10px;background:#eef1f8;cursor:pointer}.calc button:hover{background:#dde3f2}.subject{display:flex;align-items:center;gap:10px}.icon{font-size:30px}.timer{font-size:55px;text-align:center;font-weight:900;margin:20px}.quiz-options button{display:block;width:100%;margin:8px 0;text-align:left;background:white;border:1px solid #dce1ed;padding:12px;border-radius:12px;cursor:pointer}.dark{background:#101522;color:#eef2ff}.dark .card,.dark .pill,.dark .chat,.dark .input{background:#182033;color:#eef2ff;border-color:#303b55}.dark .card p{color:#aeb7cb}.dark .calc button{background:#263149;color:white}.dark .side{background:#0b1020}@media(max-width:760px){.side{width:72px;padding:15px 9px}.logo{font-size:0}.logo:first-letter{font-size:25px}.nav button{font-size:0;text-align:center}.nav button:first-letter{font-size:21px}.main{margin-left:72px;width:calc(100% - 72px);padding:16px}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="logo">⚡ Study<span>Spark</span></div>
+  <div class="nav">
+    <button class="active" onclick="showPage('home',this)">🏠 Home</button>
+    <button onclick="showPage('buddy',this)">🤖 Study Buddy</button>
+    <button onclick="showPage('tools',this)">🧰 Toolbox</button>
+    <button onclick="showPage('quiz',this)">❓ Quiz Me</button>
+    <button onclick="showPage('flash',this)">🧠 Flashcards</button>
+    <button onclick="showPage('timer',this)">⏱️ Timer</button>
+  </div>
+</aside>
+<main class="main">
+<div class="top"><div><b>Hey, study buddy! 👋</b><div style="color:#697386">Classes 1–12 • school-only learning</div></div><button class="pill" onclick="toggleDark()">🌙 Theme</button></div>
+
+<section id="home" class="page show">
+<div class="hero"><h1>What are we studying today? ⚡</h1><p>Pick your class and subject, then let's learn without the boring robot vibes.</p>
+<div class="row"><select class="input" id="classSelect" onchange="updateSubjects()"></select><select class="input" id="subjectSelect"></select></div></div>
+<div class="grid">
+<div class="card tool" onclick="showPage('buddy')"><div class="icon">🤖</div><h3>Study Buddy</h3><p>Ask a school question and get a friendly explanation.</p></div>
+<div class="card tool" onclick="showPage('tools')"><div class="icon">🧮</div><h3>Study Toolbox</h3><p>Calculators, converters and useful study tools.</p></div>
+<div class="card tool" onclick="showPage('quiz')"><div class="icon">🎯</div><h3>Quiz Me</h3><p>Practice with quick questions.</p></div>
+<div class="card tool" onclick="showPage('flash')"><div class="icon">🧠</div><h3>Flashcards</h3><p>Make and review your own cards.</p></div>
+</div>
+<h2>Subjects</h2><div class="grid" id="subjectCards"></div>
+</section>
+
+<section id="buddy" class="page">
+<h2>🤖 Study Buddy</h2><div class="card"><div class="chat" id="chat"><div class="msg bot">Ayo! 😎 Send me a school question. I'll keep it simple and help you understand it.</div></div>
+<div class="row"><input id="chatInput" class="input" placeholder="e.g. Explain photosynthesis simply..." onkeydown="if(event.key==='Enter')askBuddy()"><button class="primary" onclick="askBuddy()">Ask ⚡</button></div></div>
+</section>
+
+<section id="tools" class="page">
+<h2>🧰 Study Toolbox</h2>
+<div class="grid">
+<div class="card"><h3>🧮 Calculator</h3><div class="calc"><input class="input" id="calcDisplay" readonly><button onclick="calc('7')">7</button><button onclick="calc('8')">8</button><button onclick="calc('9')">9</button><button onclick="calc('/')">÷</button><button onclick="calc('4')">4</button><button onclick="calc('5')">5</button><button onclick="calc('6')">6</button><button onclick="calc('*')">×</button><button onclick="calc('1')">1</button><button onclick="calc('2')">2</button><button onclick="calc('3')">3</button><button onclick="calc('-')">−</button><button onclick="calc('0')">0</button><button onclick="calc('.')">.</button><button onclick="calc('=')">=</button><button onclick="calc('+')">+</button><button onclick="calc('C')">Clear</button></div></div>
+<div class="card"><h3>📐 Geometry</h3><p>Rectangle area</p><div class="row"><input class="input" id="rw" placeholder="width"><input class="input" id="rh" placeholder="height"></div><button class="primary" onclick="rectArea()">Calculate</button><div id="rectOut" class="answer"></div></div>
+<div class="card"><h3>🔢 Percentage</h3><p>Find X% of Y</p><div class="row"><input class="input" id="pct" placeholder="X"><input class="input" id="num" placeholder="Y"></div><button class="primary" onclick="percentage()">Calculate</button><div id="pctOut" class="answer"></div></div>
+<div class="card"><h3>🔄 Unit Converter</h3><p>Length: meters ↔ centimeters</p><input class="input" id="meters" placeholder="meters"><button class="primary" onclick="convert()">Convert</button><div id="convOut" class="answer"></div></div>
+</div></section>
+
+<section id="quiz" class="page"><h2>❓ Quiz Me</h2><div class="card"><p>Choose a subject and start a quick practice question.</p><select id="quizSubject" class="input"><option>Maths</option><option>Science</option><option>English</option><option>History</option><option>Geography</option><option>Computer</option></select><button class="primary" onclick="newQuiz()">Start Quiz</button><div id="quizBox"></div></div></section>
+
+<section id="flash" class="page"><h2>🧠 Flashcards</h2><div class="card"><input id="fQ" class="input" placeholder="Question / front"><br><br><textarea id="fA" class="input" placeholder="Answer / back" rows="3"></textarea><br><br><button class="primary" onclick="addFlash()">Add Card</button><div id="flashList" class="grid"></div></div></section>
+
+<section id="timer" class="page"><h2>⏱️ Study Timer</h2><div class="card"><div class="timer" id="timerDisplay">25:00</div><div class="row"><button class="primary" onclick="startTimer()">Start</button><button class="pill" onclick="resetTimer()">Reset</button></div><p style="text-align:center">25-minute focus session. Take a break when it ends.</p></div></section>
+</main></div>
+
+<script>
+const subjects=['Maths','Science','English','Hindi','Malayalam','Social Science','Computer','GK','MI','Art'];
+let currentPage='home', calcValue='', seconds=1500, timerId=null, cards=[];
+function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');currentPage=id}
+function updateSubjects(){let s=document.getElementById('subjectSelect');s.innerHTML=subjects.map(x=>`<option>${x}</option>`).join('');document.getElementById('subjectCards').innerHTML=subjects.slice(0,8).map((x,i)=>`<div class="card subject"><span class="icon">${['➗','🔬','🇬🇧','🇮🇳','🌴','🌍','💻','🌟'][i]}</span><b>${x}</b></div>`).join('')}
+document.getElementById('classSelect').innerHTML=Array.from({length:12},(_,i)=>`<option>Class ${i+1}</option>`).join('');updateSubjects();
+function toggleDark(){document.body.classList.toggle('dark')}
+function askBuddy(){let input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;let chat=document.getElementById('chat');chat.innerHTML+=`<div class="msg user">${escapeHtml(q)}</div>`;let a=reply(q);chat.innerHTML+=`<div class="msg bot">${escapeHtml(a)}</div>`;chat.scrollTop=chat.scrollHeight;input.value=''}
+function reply(q){let x=q.toLowerCase();if(x.includes('photosynthesis'))return"Photosynthesis 🌱 is how green plants make food using sunlight, carbon dioxide and water. Chlorophyll helps capture the sunlight. Want a step-by-step version?";if(x.includes('fraction'))return"A fraction shows part of a whole: numerator on top, denominator below. Example: 3/4 means 3 out of 4 equal parts.";if(x.includes('newton'))return"Newton's second law connects force, mass and acceleration: force = mass × acceleration. Try giving me a small example to solve.";if(x.includes('percentage'))return"To find a percentage of a number, convert the percentage to a fraction out of 100 and multiply. Example: 20% of 50 = 20/100 × 50 = 10.";if(x.includes('study')||x.includes('revise'))return"Easy 😎 Pick ONE topic, study for 25 minutes, then test yourself without looking. Don't try to cram five subjects at once.";return"I can help with school subjects from Class 1–12. Try asking me about a concept, definition, formula, homework question, or revision plan. 📚⚡"}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function calc(v){let d=document.getElementById('calcDisplay');if(v==='C'){calcValue='';d.value='';return}if(v==='='){try{if(!/^[0-9+\-*/.() ]+$/.test(calcValue))throw 0;calcValue=String(Function('return '+calcValue)());d.value=calcValue}catch{d.value='Error';calcValue=''}return}calcValue+=v;d.value=calcValue}
+function rectArea(){let a=+rw.value,b=+rh.value;rectOut.textContent=Number.isFinite(a*b)?`Area = ${a*b} square units`:'Enter both values.'}
+function percentage(){let a=+pct.value,b=+num.value;pctOut.textContent=Number.isFinite(a*b/100)?`${a}% of ${b} = ${a*b/100}`:'Enter both values.'}
+function convert(){let a=+meters.value;convOut.textContent=Number.isFinite(a)?`${a} m = ${a*100} cm`:'Enter a number.'}
+const qs={Maths:[['What is 12 × 8?','96'],['What is the square of 9?','81']],Science:[['What gas do humans need for respiration?','oxygen'],['What is the basic unit of life?','cell']],English:[['What is a noun?','a naming word']],History:[['What is chronology?','arrangement of events in time order']],Geography:[['What is a continent?','a large continuous landmass']],Computer:[['What does CPU stand for?','central processing unit']]};
+function newQuiz(){let s=quizSubject.value,a=qs[s]||qs.Maths,q=a[Math.floor(Math.random()*a.length)];quizBox.innerHTML=`<div class="answer"><h3>${q[0]}</h3><input id="quizAns" class="input" placeholder="Your answer"><button class="primary" onclick="checkQuiz('${q[1].replace(/'/g,"\\'")}')">Check</button><div id="quizResult"></div></div>`}
+function checkQuiz(ans){let x=quizAns.value.toLowerCase().trim();quizResult.textContent=x===ans.toLowerCase()?'✅ Correct! 🔥':'❌ Not quite. Try again!';}
+function addFlash(){let q=fQ.value.trim(),a=fA.value.trim();if(!q||!a)return;cards.push({q,a});renderFlash();fQ.value='';fA.value=''}
+function renderFlash(){flashList.innerHTML=cards.map((c,i)=>`<div class="card tool" onclick="this.querySelector('.back').hidden=!this.querySelector('.back').hidden"><b>${escapeHtml(c.q)}</b><p class="back" hidden>${escapeHtml(c.a)}</p><small>Click to reveal</small></div>`).join('')}
+function startTimer(){if(timerId)return;timerId=setInterval(()=>{seconds--;renderTimer();if(seconds<=0){clearInterval(timerId);timerId=null;alert('Focus session complete! 🎉 Take a break.');}},1000)}
+function resetTimer(){clearInterval(timerId);timerId=null;seconds=1500;renderTimer()}
+function renderTimer(){timerDisplay.textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`}
+</script>
+</body></html>
